@@ -1,0 +1,421 @@
+:root {
+  --bg: #0b1120;
+  --panel: #111827;
+  --nav: #1e293b;
+
+  --accent: #8b5cf6;
+  --accent2: #22d3ee;
+  --accent-glow: rgba(139, 92, 246, 0.55);
+  --gradient: linear-gradient(135deg, #8b5cf6, #22d3ee);
+
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+
+  --glass: rgba(255, 255, 255, 0.06);
+  --border-soft: rgba(255, 255, 255, 0.08);
+  --shadow-deep: 0 30px 80px rgba(0, 0, 0, 0.75);
+
+  --font-judul: "Germania One", cursive;
+  --font-subjudul: "Hammersmith One", serif;
+  --font-teks: "Source Sans Pro", sans-serif;
+}
+
+/* ================= RESET ================= */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-image: radial-gradient(
+      1100px 520px at 15% -10%,
+      rgba(139, 92, 246, 0.28),
+      transparent 45%
+    ),
+    url(../img/Image\ 17\ Jan\ 2026\,\ 15.58.49.png);
+  background-size: cover;
+
+  /* Agar foto tidak ikut bergerak saat di-scroll */
+  background-attachment: fixed;
+
+  /* Agar foto berada di tengah */
+  background-position: center;
+
+  /* Agar foto tidak berulang */
+  background-repeat: no-repeat;
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+  padding-top: 72px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ================= TYPOGRAPHY ================= */
+h1,
+h2,
+h3 {
+  font-family: var(--font-subjudul);
+  line-height: 1.2;
+}
+
+p {
+  font-family: var(--font-teks);
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+input,
+textarea {
+  font-family: var(--font-teks);
+}
+
+.footer-small {
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-family: var(--font-teks);
+}
+/* ================= NAVBAR ================= */
+.navbar {
+  background: rgba(30, 41, 59, 0.88) !important;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 40px rgba(2, 6, 23, 0.75),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+  background: rgba(15, 23, 42, 0.92) !important;
+}
+
+.navbar-brand {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: var(--font-judul);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 18px var(--accent-glow);
+}
+
+.collapse .navbar-nav .nav-item {
+  margin-left: 1.6rem;
+  font-family: var(--font-subjudul);
+}
+
+.nav-link {
+  color: var(--text) !important;
+  font-weight: 500;
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  box-shadow: 0 0 14px var(--accent-glow);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent2) !important;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ================= CONTAINER ================= */
+.site-container {
+  max-width: 1120px;
+  margin: auto;
+  padding: 0 1rem;
+}
+
+/* ================= SECTIONS ================= */
+section {
+  padding: 4rem 0 3rem;
+  margin-bottom: 5rem;
+  position: relative;
+}
+
+section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    520px 180px at center top,
+    rgba(139, 92, 246, 0.09),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* ================= TITLES ================= */
+.section-title {
+  font-family: var(--font-judul);
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.8rem;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.45);
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 4px;
+  margin-top: 0.6rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 4px;
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* ================= CARDS ================= */
+.card {
+  backdrop-filter: blur(16px);
+  background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06),
+      rgba(255, 255, 255, 0)
+    ),
+    rgba(17, 24, 39, 0.88);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  color: var(--text);
+  border-radius: 1rem;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: var(--shadow-deep);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 35%,
+    rgba(139, 92, 246, 0.18),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.015);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7), 0 0 40px var(--accent-glow);
+}
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+  filter: saturate(1.12) contrast(1.1);
+}
+
+/* ================= BUTTONS ================= */
+.contact-info,
+.contact-form {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 32px;
+  transition: 0.35s;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.contact-item i {
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.btn-custom {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #020617;
+  font-weight: 800;
+  border: none;
+  padding: 0.75rem 1.4rem;
+  border-radius: 0.8rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-custom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-custom:hover::after {
+  opacity: 1;
+}
+
+.btn-custom:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 22px 60px rgba(139, 92, 246, 0.85);
+}
+
+.btn-outline-soft {
+  border-color: var(--border-soft);
+  color: var(--text);
+}
+
+.btn-outline-soft:hover {
+  background: var(--glass);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 25px var(--accent-glow);
+}
+/* ================= FOOTER ICONS ================= */
+.footer-icons a {
+  padding: 0.45rem;
+  border-radius: 0.6rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+  text-decoration: none;
+  border: none;
+  outline: none;
+}
+
+.footer-icons a:hover {
+  transform: translateY(-4px) scale(1.1);
+  box-shadow: 0 0 25px var(--accent-glow);
+}
+
+.footer-icons svg {
+  width: 28px;
+  height: 28px;
+  fill: var(--accent);
+  transition: all 0.3s ease;
+}
+
+.footer-icons a:hover svg {
+  fill: var(--accent2);
+  transform: rotate(90deg);
+}
+/* ================= ANIMATIONS ================= */
+.fade-in {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= BACK TO TOP ================= */
+.back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 54px;
+  height: 54px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 30px var(--accent-glow);
+  z-index: 1000;
+  cursor: pointer;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover {
+  transform: translateY(-5px) scale(1.12);
+}
+
+/* ================= SCROLLBAR ================= */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--accent), var(--accent2));
+  border-radius: 8px;
+}
+
+/* ================= PARALLAX ================= */
+.parallax {
+  transition: transform 0.1s ease-out;
+}
+
+/* Responsive tweaks */
+@media (max-width: 576px) {
+  body {
+    padding-top: 64px;
+  }
+  #home {
+    margin: 50px 0 4rem 0;
+  }
+  .back-to-top {
+    width: 40px;
+    height: 40px;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .site-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  section {
+    padding-top: 4rem;
+    padding-bottom: 3rem;
+  }
+}
+@media (min-width: 992px) {
+  .site-container {
+    max-width: 1200px;
+  }
+}
+
+/* Footer icons kecil */
+.footer-icons svg {
+  width: 20px;
+  height: 20px;
+}
